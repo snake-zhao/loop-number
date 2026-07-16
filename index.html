@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数圈 · 水墨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ink-wash-bg"></div>
+  <div class="landscape-deco landscape-deco--left" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="98" fill="rgba(255,255,255,0.35)" stroke="rgba(42,92,88,0.12)" stroke-width="1"/>
+      <path d="M20 150 Q55 110 90 135 T160 120 L180 165 L20 165 Z" fill="rgba(38,82,78,0.14)"/>
+      <path d="M40 158 Q80 125 120 145 T175 135 L180 165 L40 165 Z" fill="rgba(30,70,66,0.2)"/>
+      <path d="M0 170 Q50 150 100 160 T200 150 L200 200 L0 200 Z" fill="rgba(55,120,115,0.1)"/>
+      <ellipse cx="130" cy="55" rx="28" ry="10" fill="rgba(38,82,78,0.08)"/>
+    </svg>
+  </div>
+  <div class="landscape-deco landscape-deco--right" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="98" fill="rgba(255,255,255,0.3)" stroke="rgba(42,92,88,0.1)" stroke-width="1"/>
+      <path d="M10 140 C40 90 70 120 95 95 S150 80 190 110 L190 175 L10 175 Z" fill="rgba(32,75,72,0.16)"/>
+      <path d="M30 155 C60 130 95 145 125 125 S170 115 185 130 L185 175 L30 175 Z" fill="rgba(42,95,90,0.12)"/>
+      <path d="M60 175 C90 155 120 165 150 150" fill="none" stroke="rgba(42,92,88,0.15)" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="ink-mist ink-mist--left"></div>
+  <div class="ink-mist ink-mist--right"></div>
+
+  <main class="page">
+    <header class="header">
+      <h1 class="title">数圈</h1>
+      <p class="subtitle">画线成回，墨韵生趣</p>
+    </header>
+
+    <section class="rules">
+      <p>在点与点之间画线，连成唯一闭合回路。数字表示该格四边中有几条线。左键切换连线，右键标记 ×。</p>
+    </section>
+
+    <div class="toolbar" aria-label="游戏设置与操作">
+      <div class="toolbar__group toolbar__group--settings">
+      <label class="control-label" for="size-select">
+        <span class="control-label__text">棋盘</span>
+        <select id="size-select" class="select"></select>
+      </label>
+      <label class="control-label" for="difficulty-select">
+        <span class="control-label__text">难度</span>
+        <select id="difficulty-select" class="select">
+          <option value="easy">低 · 直接线索多</option>
+          <option value="medium" selected>中 · 均衡推理</option>
+          <option value="hard">高 · 深层推理</option>
+        </select>
+      </label>
+      <label class="control-label" for="theme-select">
+        <span class="control-label__text">主题</span>
+        <select id="theme-select" class="select">
+          <option value="cyan">青 · 水墨</option>
+          <option value="light">白 · 明亮</option>
+          <option value="dark">黑 · 暗色</option>
+        </select>
+      </label>
+      </div>
+      <div class="toolbar__group toolbar__group--actions">
+      <button type="button" id="btn-new" class="btn">新题</button>
+      <button type="button" id="btn-restart" class="btn btn--ghost">重来</button>
+      <button type="button" id="btn-check" class="btn">验算</button>
+      <button type="button" id="btn-hint" class="btn btn--ghost">提示</button>
+      <button type="button" id="btn-mode" class="btn btn--ghost" aria-pressed="false">落笔：连线</button>
+      </div>
+      <span id="status" class="status" aria-live="polite"></span>
+    </div>
+
+    <div class="board-wrap">
+      <svg id="board" class="board" role="img" aria-label="数圈谜题棋盘"></svg>
+      <div id="board-input" class="board-input" aria-hidden="true"></div>
+    </div>
+
+    <footer class="footer">
+      <span id="timer">00:00</span>
+      <span class="sep">·</span>
+      <span id="size-display">20 × 20</span>
+    </footer>
+  </main>
+
+  <div id="complete-modal" class="complete-modal" hidden>
+    <div class="complete-modal__panel" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+      <p id="complete-title" class="complete-modal__title">回路已成</p>
+      <p id="complete-rating" class="complete-rating">Great</p>
+      <p id="complete-time" class="complete-time">一共用时 00:00</p>
+      <p id="complete-hint" class="complete-hint"></p>
+      <button type="button" id="complete-close" class="btn complete-modal__btn">继续</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
